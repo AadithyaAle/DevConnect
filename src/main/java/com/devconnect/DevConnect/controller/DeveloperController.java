@@ -37,7 +37,7 @@ public class DeveloperController {
         Optional<Developer>developer=developerService.getDeveloperById(id);
         if(developer.isEmpty())return ResponseEntity.notFound().build();
 
-        return ResponseEntity.ok(developer);
+        return ResponseEntity.ok(developer.get());
     }
 
     @GetMapping("/search")
