@@ -27,12 +27,12 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public Optional<Developer> getDevelopersById(Long developerId) {
+    public Optional<Developer> getDeveloperById(Long developerId) {
         return developerRepository.findById(developerId);
     }
 
     @Override
-    public List<Developer> getDeveloperBySkill(String skill) {
+    public List<Developer> getDevelopersBySkill(String skill) {
         return developerRepository.getDeveloperBySkill(skill);
     }
 
