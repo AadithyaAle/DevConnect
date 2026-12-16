@@ -94,6 +94,7 @@ public class Developer {
     public void setBio(String bio) { this.bio = bio; }
 
     public List<Skill> getSkills() { return skills; }
+    public void setSkills(List<Skill> skills) { this.skills = skills; }
 
     public void addSkill(Skill skill) {
         if (this.skills == null) {
