@@ -60,8 +60,6 @@
         </dependency>
 		<dependency>
 			<groupId>org.ops4j.pax.url</groupId>
-			<artifactId>pax-url-aether</artifactId>
-			<version>3.0.3</version>
 		</dependency>
 		<dependency>
 			<groupId>org.hibernate.validator</groupId>
