@@ -1,18 +1,16 @@
 package com.devconnect.DevConnect.controller;
 
+import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
 import com.devconnect.DevConnect.service.DeveloperService;
-import com.devconnect.DevConnect.service.Impl.DeveloperServiceImpl;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @RequestMapping("/api/v1/developers")
 @RestController
@@ -28,16 +26,14 @@ public class DeveloperController {
     public ResponseEntity<List<Developer>>getDevelopers(){
         List<Developer>allDevelopers=developerService.getAllDevelopers();
         if(allDevelopers==null||allDevelopers.isEmpty())return ResponseEntity.notFound().build();
-
         return ResponseEntity.ok(allDevelopers);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Developer>getDeveloperById(@PathVariable Long id){
-        Optional<Developer>developer=developerService.getDeveloperById(id);
-        if(developer.isEmpty())return ResponseEntity.notFound().build();
+    public ResponseEntity<DeveloperResponseDTO> getDeveloperById(@PathVariable Long id) {
+        DeveloperResponseDTO developer = developerService.getDeveloperById(id);
 
-        return ResponseEntity.ok(developer.get());
+        return ResponseEntity.ok(developer);
     }
 
     @GetMapping("/search")
@@ -53,14 +49,14 @@ public class DeveloperController {
     }
 
     @PostMapping
-    public ResponseEntity<Developer> createDeveloper(@RequestBody Developer developer) {
+    public ResponseEntity<DeveloperResponseDTO> createDeveloper(@Valid @RequestBody CreateDeveloperRequestDTO createDeveloperRequestDTO) {
 
-        Developer newDeveloper = developerService.createDeveloper(developer);
+        DeveloperResponseDTO response = developerService.createDeveloper(createDeveloperRequestDTO);
 
-        if(newDeveloper == null) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(new Developer());
+        if(response == null) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(newDeveloper);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

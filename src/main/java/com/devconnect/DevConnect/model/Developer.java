@@ -1,5 +1,6 @@
 package com.devconnect.DevConnect.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -27,11 +28,11 @@ public class Developer {
     @Column(name="bio",nullable = false)
     private String bio;
 
-    @ElementCollection(fetch=FetchType.LAZY)
-    @CollectionTable(name="developer_skills",
-            joinColumns = @JoinColumn(name="id",referencedColumnName = "developer_id"),
-            foreignKey =@ForeignKey(name="developer_skills_developer_fk"))
-    private List<String> skills;
+    @ManyToMany(fetch=FetchType.LAZY)
+    @JoinTable(name="developer_skills",
+            joinColumns = @JoinColumn(name="developer_id"),
+            inverseJoinColumns =@JoinColumn(name="skill_id"))
+    private List<Skill> skills;
 
     @Column(name="linkedin_url")
     private String linkedInURL;
@@ -42,8 +43,22 @@ public class Developer {
     @Column(name="created_at",nullable=false,updatable = false)
     private LocalDateTime createdAt;
 
+    @Column(name="updated_at",nullable=false)
+    private LocalDateTime updatedAt;
+
+    @OneToMany(mappedBy = "developer", fetch = FetchType.LAZY)
+    @JsonIgnore
+    private List<ProjectMember> projectsEnrolled;
+
+    @OneToMany(mappedBy="owner",fetch=FetchType.LAZY)
+    @JsonIgnore
+    private List<Project>projectsOwned;
+
     @Column(name="update_at",nullable = false)
     private LocalDateTime updatedAt;
+
+    @Column(name="years_Of_Experience")
+    private Double yearsOfExperience;
 
     @PrePersist
     protected void onCreate(){
@@ -52,9 +67,7 @@ public class Developer {
     }
 
     @PreUpdate
-    protected void onUpdate(){
-        this.updatedAt=LocalDateTime.now();
-    }
+    protected void onUpdate(){this.updatedAt=LocalDateTime.now();}
 
     public Developer() {} //no arg constructor -->  Required by Spring JPA
 
@@ -65,59 +78,28 @@ public class Developer {
         this.createdAt = LocalDateTime.now();
         this.skills = new ArrayList<>();
     }
-    public Long getDeveloperId(){
-        return developerId;
-    }
-    public void setDeveloperId(Long developerId){
-        this.developerId=developerId;
-    }
+    public Long getDeveloperId(){return developerId;}
+    public void setDeveloperId(Long developerId){this.developerId=developerId;}
 
-    public String getName() {
-        return name;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
+    public String getName(){return name;}
+    public void setName(String name){this.name = name;}
 
-    public String getEmail() {
-        return email;
-    }
-    public void setEmail(String email) {
-        this.email = email;
-    }
+    public String getEmail(){return email;}
+    public void setEmail(String email){this.email = email;}
 
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
+    public String getPhoneNumber(){return phoneNumber;}
+    public void setPhoneNumber(String phoneNumber){this.phoneNumber = phoneNumber;}
 
-    public String getBio() {
-        return bio;
-    }
-    public void setBio(String bio) {
-        this.bio = bio;
-    }
+    public String getBio(){return bio;}
+    public void setBio(String bio){this.bio = bio;}
 
-    public List<String> getSkills() {
-        return skills;
-    }
-//    public void setSkills(List<String> skills) {
-//        this.skills = skills;
-//    }
-
-    public void addSkills(List<String> skills) {
-        if(this.skills == null) {
-            this.skills = new ArrayList<>();
-        }
+    public List<Skill> getSkills(){return skills;}
+    public void addSkills(List<Skill> skills){
+        if (this.skills==null)this.skills=new ArrayList<>();
         this.skills.addAll(skills);
     }
-
-    public void addSkill(String skill) {
-        if(this.skills == null) {
-            this.skills = new ArrayList<>();
-        }
+    public void addSkill(Skill skill){
+        if (this.skills==null)this.skills=new ArrayList<>();
         this.skills.add(skill);
     }
 
@@ -132,4 +114,15 @@ public class Developer {
 
     public LocalDateTime getUpdatedAt() {return updatedAt;}
     public void setUpdatedAt(LocalDateTime updatedAt) {this.updatedAt = updatedAt;}
+
+    public List<ProjectMember>getProjectsEnrolled(){return projectsEnrolled;}
+    public void setProjectsEnrolled(List<ProjectMember>projectsEnrolled){this.projectsEnrolled=projectsEnrolled;}
+
+    public List<Project>getProjectsOwned(){return projectsOwned;}
+    public  void setProjectsOwned(List<Project>projectsOwned){this.projectsOwned=projectsOwned;}
+
+    public Double getYearsOfExperience() { return yearsOfExperience; }
+    public void setYearsOfExperience(Double yearsOfExperience) { this.yearsOfExperience = yearsOfExperience; }
+
+    public int getActiveProjectCount(){return projectsOwned.size();}
 }

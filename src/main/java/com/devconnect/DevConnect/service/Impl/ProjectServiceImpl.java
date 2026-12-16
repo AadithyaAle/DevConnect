@@ -15,9 +15,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public Project getProjectById(Long id) {
-        return null;
-    }
+    public Project getProjectById(Long id){return null;}
 
     @Override
     public List<Project> getProjectsBySkill(String skill) {
