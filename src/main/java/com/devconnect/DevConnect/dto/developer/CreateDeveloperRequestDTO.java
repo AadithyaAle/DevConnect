@@ -5,7 +5,7 @@ import org.hibernate.validator.constraints.URL;
 
 import java.util.List;
 
-public class CreateRequestDTO {
+public class CreateDeveloperRequestDTO {
 
     @NotBlank(message = "Name is required and must not be blank")
     @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
@@ -39,7 +39,7 @@ public class CreateRequestDTO {
 
     private List<Long> skillIds;
 
-    public CreateRequestDTO() {}
+    public CreateDeveloperRequestDTO() {}
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }

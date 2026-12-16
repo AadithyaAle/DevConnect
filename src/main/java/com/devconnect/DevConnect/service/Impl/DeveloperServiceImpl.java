@@ -1,6 +1,6 @@
 package com.devconnect.DevConnect.service.Impl;
 
-import com.devconnect.DevConnect.dto.developer.CreateRequestDTO;
+import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
 import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
 import com.devconnect.DevConnect.exception.ResourceNotFoundException;
@@ -45,7 +45,7 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public DeveloperResponseDTO createDeveloper(CreateRequestDTO request) {
+    public DeveloperResponseDTO createDeveloper(CreateDeveloperRequestDTO request) {
         if (developerRepository.existsByEmailOrPhoneNumber(request.getEmail(), request.getPhoneNumber())) {
             return null;
         }
@@ -55,7 +55,7 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public DeveloperResponseDTO updateDeveloper(Long developerId, CreateRequestDTO request) {
+    public DeveloperResponseDTO updateDeveloper(Long developerId, CreateDeveloperRequestDTO request) {
         Developer developer = findEntity(developerId);
         if (developerRepository.existsByEmailAndDeveloperIdNot(request.getEmail(), developerId)
                 || developerRepository.existsByPhoneNumberAndDeveloperIdNot(request.getPhoneNumber(), developerId)) {
@@ -96,7 +96,7 @@ public class DeveloperServiceImpl implements DeveloperService {
                 .orElseThrow(() -> new ResourceNotFoundException("Developer", "id", developerId));
     }
 
-    private void applyFullUpdate(Developer developer, CreateRequestDTO request) {
+    private void applyFullUpdate(Developer developer, CreateDeveloperRequestDTO request) {
         developer.setName(request.getName());
         developer.setEmail(request.getEmail());
         developer.setPhoneNumber(request.getPhoneNumber());

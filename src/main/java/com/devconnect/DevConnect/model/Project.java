@@ -79,7 +79,9 @@ public class Project {
         return techStack;
     }
 
-    public void setTechStack(List<Skill> techStack) {this.techStack = new ArrayList<>();}
+    public void setTechStack(List<Skill> techStack) {
+        this.techStack = techStack;
+    }
 
     public Developer getOwner() {
         return owner;
