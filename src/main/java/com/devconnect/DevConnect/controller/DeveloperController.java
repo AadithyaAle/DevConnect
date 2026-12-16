@@ -1,6 +1,6 @@
 package com.devconnect.DevConnect.controller;
 
-import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.CreateRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
 import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
 import com.devconnect.DevConnect.service.DeveloperService;
@@ -46,7 +46,7 @@ public class    DeveloperController {
 
     @PostMapping
     public ResponseEntity<DeveloperResponseDTO> createDeveloper(
-            @Valid @RequestBody CreateDeveloperRequestDTO request) {
+            @Valid @RequestBody CreateRequestDTO request) {
         DeveloperResponseDTO response = developerService.createDeveloper(request);
         if (response == null) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
@@ -56,7 +56,7 @@ public class    DeveloperController {
     @PutMapping("/{id}")
     public ResponseEntity<DeveloperResponseDTO> replaceDeveloper(
             @PathVariable Long id,
-            @Valid @RequestBody CreateDeveloperRequestDTO request) {
+            @Valid @RequestBody CreateRequestDTO request) {
         DeveloperResponseDTO response = developerService.updateDeveloper(id, request);
         if (response == null) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
