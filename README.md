@@ -1,7 +1,7 @@
 # DevConnect – Lab 01 (Complete the DevConnect API)
 
-**Group:** A (starter: github.com/ayushsharmasst/DevConnect-2)
-**Student:** Aadithya (AadithyaAle)
+**Group:** A 
+**Student:** Ale Aadithya
 
 ## Setup
 
