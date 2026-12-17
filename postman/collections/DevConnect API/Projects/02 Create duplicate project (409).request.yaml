@@ -1,0 +1,17 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/api/v1/projects'
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {"projectTitle":"DevConnect Demo","description":"Lab 01 demo project","githubUrl":"https://github.com/AadithyaAle/DevConnect","ownerId":5,"skillIds":[1]}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 409", function () {
+        pm.response.to.have.status(409);
+      });

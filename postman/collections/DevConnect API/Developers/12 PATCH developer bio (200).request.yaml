@@ -1,0 +1,17 @@
+$kind: http-request
+method: PATCH
+url: '{{baseUrl}}/api/v1/developers/{{developerId}}'
+order: 12000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {"bio":"Updated bio"}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+      });

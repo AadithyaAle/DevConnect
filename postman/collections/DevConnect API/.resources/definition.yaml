@@ -1,0 +1,9 @@
+$kind: collection
+name: DevConnect API
+variables:
+  - key: baseUrl
+    value: 'http://localhost:8080'
+  - key: developerId
+    value: '5'
+  - key: projectId
+    value: '1'

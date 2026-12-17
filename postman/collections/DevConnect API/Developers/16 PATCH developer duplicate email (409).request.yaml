@@ -1,0 +1,17 @@
+$kind: http-request
+method: PATCH
+url: '{{baseUrl}}/api/v1/developers/{{developerId}}'
+order: 16000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {"email":"dev2@example.com"}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 409", function () {
+        pm.response.to.have.status(409);
+      });

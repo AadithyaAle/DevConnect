@@ -1,0 +1,17 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/api/v1/developers'
+order: 1000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {"name":"Aadithya Test","email":"dev1@example.com","phoneNumber":"+919876543210","bio":"Backend developer","githubUrl":"https://github.com/AadithyaAle","linkedInUrl":"https://www.linkedin.com/in/example","yearsOfExperience":2,"skillIds":[1,2]}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 201", function () {
+        pm.response.to.have.status(201);
+      });
